@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>nanoPoker</title>
+  <meta name="description" content="Three cards, ten chips each. Play Kuhn poker against a bot.">
+  <meta name="theme-color" content="#2445ad">
+  <meta property="og:title" content="nanoPoker">
+  <meta property="og:description" content="Three cards, ten chips each. Play Kuhn poker against a bot.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <h1 class="unseen">nanoPoker</h1>
+
+  <header>
+    <button type="button" id="sound" class="pill" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>
+        <path class="when-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>
+        <path class="when-off" d="M16 9.500l5 5M21 9.500l-5 5"/>
+      </svg>
+    </button>
+    <div id="levels" class="pill" role="group" aria-label="Bot level">
+      <button type="button" data-level="easy" aria-pressed="false">Easy</button>
+      <button type="button" data-level="medium" aria-pressed="false">Medium</button>
+      <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+    </div>
+    <button type="button" id="again" class="pill">Play again</button>
+  </header>
+
+  <main>
+    <div id="table"></div>
+    <div id="actions" role="group" aria-label="Your move">
+      <button type="button"></button>
+      <button type="button"></button>
+    </div>
+    <p id="says" class="unseen" aria-live="polite"></p>
+  </main>
+</body>
+</html>

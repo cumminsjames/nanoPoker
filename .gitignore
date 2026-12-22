@@ -1,0 +1,6 @@
+.DS_Store
+.wrangler/
+node_modules/
+
+# Private planning notes
+PLAN.md

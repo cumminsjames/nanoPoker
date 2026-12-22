@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "nanopoker",
+  "compatibility_date": "2026-12-01",
+  // Static files only. There is no Worker script.
+  "assets": { "directory": "./public" }
+}
