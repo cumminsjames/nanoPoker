@@ -1,15 +1,11 @@
 // Synthesized, so there are no audio files.
 
-let context;
-let noise;
+const RATE = 48000;
+const noise = new AudioBuffer({ length: RATE / 2, sampleRate: RATE });
+noise.getChannelData(0).forEach((_, i, data) => { data[i] = Math.random() * 2 - 1; });
 
-function start() {
-  context ??= new AudioContext();
-  if (context.state === 'suspended') context.resume();
-  if (noise) return;
-  noise = context.createBuffer(1, context.sampleRate / 2, context.sampleRate);
-  noise.getChannelData(0).forEach((_, i, data) => { data[i] = Math.random() * 2 - 1; });
-}
+let speaker;
+let context; // Where the next sound is rendered.
 
 function fade(node, at, length, volume, attack) {
   const out = new GainNode(context, { gain: 0 });
@@ -55,9 +51,22 @@ const SOUNDS = {
   chips: (at) => [0.38, 0.45, 0.51, 0.6].forEach((delay) => land(at + delay)),
 };
 
-// With no name, only wakes the audio. Browsers mute pages until the first click.
-export function play(name) {
+// Renders a sound in full before playing it, so a late start can't cut it off.
+function render(name) {
+  context = new OfflineAudioContext(1, 0.7 * RATE, RATE);
+  SOUNDS[name](0);
+  return context.startRendering();
+}
+
+// With no name, only wakes the audio. Browsers mute pages until the first click,
+// and phones put audio to sleep. A sound that wakes too late is dropped.
+export async function play(name) {
   if (navigator.userActivation?.hasBeenActive === false) return;
-  start();
-  SOUNDS[name]?.(context.currentTime);
+  speaker ??= new AudioContext();
+  const asked = Date.now();
+  if (speaker.state !== 'running') await speaker.resume().catch(() => {});
+  if (!name || speaker.state !== 'running' || Date.now() - asked > 500) return;
+  const source = new AudioBufferSourceNode(speaker, { buffer: await render(name) });
+  source.connect(speaker.destination);
+  source.start();
 }

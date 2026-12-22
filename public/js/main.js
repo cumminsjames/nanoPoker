@@ -38,6 +38,7 @@ let scene = {
 const show = (changes, animate) => draw(scene = { ...scene, ...changes }, animate);
 const chipsNow = () => moveChips(scene.chips, chips(match));
 const sound = (name) => { if (!muted) play(name); };
+document.addEventListener('click', () => sound()); // Any click wakes the audio.
 
 // A new match abandons the old one: its pauses never end.
 let run = 0;
