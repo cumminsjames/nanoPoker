@@ -43,8 +43,19 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
 
 /* Logo */
 
-#logo { position: absolute; left: max(12px, env(safe-area-inset-left)); top: var(--top); width: min(28vw, 104px); pointer-events: none; }
-#logo svg { display: block; fill: var(--ink); filter: drop-shadow(0 4px 8px rgb(0 0 0 / .25)); }
+#logo { position: absolute; left: max(12px, env(safe-area-inset-left)); top: var(--top); width: min(28vw, 104px); perspective: 600px; }
+#logo button { display: block; width: 100%; border-radius: 50%; transform-style: preserve-3d; transform-origin: 50% 50% -6px; }
+#logo i { position: absolute; inset: 1%; border-radius: 50%; background: repeating-conic-gradient(from -11deg, #4f6fd0 0 22deg, #d3ddf8 23deg 59deg, #4f6fd0 60deg); }
+#logo svg { display: block; fill: var(--ink); filter: drop-shadow(0 4px 8px rgb(0 0 0 / .25)); backface-visibility: hidden; }
+#logo button::after {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 34%, var(--ink) 35% 58%, #fff 59%);
+  transform: translateZ(-12px) rotateX(180deg);
+  backface-visibility: hidden;
+}
 #logo text { text-anchor: middle; }
 .rim { font: 600 18.5px var(--sans); }
 .initial { font: 400 23px var(--serif); }

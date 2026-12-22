@@ -2,6 +2,7 @@ import { BOTS, choose } from './bot.js';
 import {
   CARDS, NAMES, act, actions, chips, deal, isDone, isOver, isValid, moveChips, newMatch, nextHand, payOut, result, starter, turn,
 } from './game.js';
+import { flip } from './logo.js';
 import { play } from './sound.js';
 import { say, show as draw } from './table.js';
 
@@ -155,6 +156,8 @@ $$('[data-again]').forEach((button) => {
     startMatch();
   };
 });
+
+$('#logo button').onclick = () => flip(sound);
 
 const rules = $('#rules');
 $('#rules-button').onclick = () => {

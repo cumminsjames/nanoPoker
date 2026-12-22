@@ -1,6 +1,10 @@
 # Nano Poker
 
 <p align="center">
+  <img src="assets/logo.svg" alt="Nano Poker logo" width="25%">
+</p>
+
+<p align="center">
   <img
     src="https://img.shields.io/badge/JavaScript-no%20dependencies-blue?style=flat-square&logo=javascript"
     alt="JavaScript, no dependencies"
@@ -13,7 +17,7 @@
   </a>
 </p>
 
-**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards, ten chips each, and about 500 lines of JavaScript.
+**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards, ten chips each, and about 550 lines of JavaScript.
 
 <p align="center">
   <img src="public/img/jack.svg" alt="Jack" width="15%">
@@ -94,12 +98,13 @@ Every push to `main` deploys to Cloudflare, if the tests pass. To set that up, c
 
 ```text
 public/         the site, served as is
-  js/           game, bots, table, sound
+  js/           game, bots, table, logo, sound
   css/          styles
   img/          cards and chips
   fonts/        DM Sans and DM Serif Display
   _headers      security headers
 tests/          rules, bots, and whole matches
+assets/         README logo
 wrangler.jsonc  Cloudflare settings
 ```
 

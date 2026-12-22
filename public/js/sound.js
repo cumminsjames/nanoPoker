@@ -47,6 +47,7 @@ function land(at) {
 }
 
 const SOUNDS = {
+  land,
   slide: (at) => burst(at, 0.24, 1700, 0.7, 0.09),
   flip: (at) => burst(at, 0.09, 2600, 0.9, 0.12),
   tap: (at) => burst(at, 0.07, 260, 1.2, 0.35),

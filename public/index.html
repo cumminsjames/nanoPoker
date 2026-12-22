@@ -19,29 +19,31 @@
 </head>
 <body>
   <h1 id="logo">
-    <svg viewBox="0 0 100 100" role="img" aria-label="Nano Poker">
-      <defs>
-        <path id="rim-top" d="M18.5 50a31.5 31.5 0 0 1 63 0"/>
-        <path id="rim-bottom" d="M5.5 50a44.5 44.5 0 0 0 89 0"/>
-      </defs>
-      <circle cx="50" cy="50" r="49" fill="#fff"/>
-      <g class="rim">
-        <text letter-spacing="2.5"><textPath href="#rim-top" startOffset="50%">NANO</textPath></text>
-        <text letter-spacing="4"><textPath href="#rim-bottom" startOffset="50%">POKER</textPath></text>
-      </g>
-      <circle cx="12" cy="50" r="2.4"/>
-      <circle cx="88" cy="50" r="2.4"/>
-      <circle cx="50" cy="50" r="28.5"/>
-      <g class="initial" transform="translate(60.5 51) rotate(10)">
-        <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
-        <text x="1.2" y="8">P</text>
-      </g>
-      <g class="initial" transform="translate(39.5 50) rotate(-9)">
-        <rect x="-12.75" y="-17.5" width="25.5" height="35" rx="3.5"/>
-        <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
-        <text y="8">N</text>
-      </g>
-    </svg>
+    <button aria-label="Nano Poker">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <path id="rim-top" d="M18.5 50a31.5 31.5 0 0 1 63 0"/>
+          <path id="rim-bottom" d="M5.5 50a44.5 44.5 0 0 0 89 0"/>
+        </defs>
+        <circle cx="50" cy="50" r="49" fill="#fff"/>
+        <g class="rim">
+          <text letter-spacing="2.5"><textPath href="#rim-top" startOffset="50%">NANO</textPath></text>
+          <text letter-spacing="4"><textPath href="#rim-bottom" startOffset="50%">POKER</textPath></text>
+        </g>
+        <circle cx="12" cy="50" r="2.4"/>
+        <circle cx="88" cy="50" r="2.4"/>
+        <circle cx="50" cy="50" r="28.5"/>
+        <g class="initial" transform="translate(60.5 51) rotate(10)">
+          <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
+          <text x="1.2" y="8">P</text>
+        </g>
+        <g class="initial" transform="translate(39.5 50) rotate(-9)">
+          <rect x="-12.75" y="-17.5" width="25.5" height="35" rx="3.5"/>
+          <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
+          <text y="8">N</text>
+        </g>
+      </svg>
+    </button>
   </h1>
 
   <button id="menu-button" popovertarget="menu" aria-label="Menu">
