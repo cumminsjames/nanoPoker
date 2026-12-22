@@ -3,43 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>nanoPoker</title>
+  <title>Nano Poker</title>
   <meta name="description" content="Three cards, ten chips each. Play Kuhn poker against a bot.">
   <meta name="theme-color" content="#2445ad">
-  <meta property="og:title" content="nanoPoker">
+  <meta property="og:title" content="Nano Poker">
   <meta property="og:description" content="Three cards, ten chips each. Play Kuhn poker against a bot.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nanopoker.app/">
+  <link rel="canonical" href="https://nanopoker.app/">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600&family=DM+Serif+Display&display=swap">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <h1 class="unseen">nanoPoker</h1>
+  <h1 id="logo">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Nano Poker">
+      <defs>
+        <path id="rim-top" d="M18.5 50a31.5 31.5 0 0 1 63 0"/>
+        <path id="rim-bottom" d="M5.5 50a44.5 44.5 0 0 0 89 0"/>
+      </defs>
+      <circle cx="50" cy="50" r="49" fill="#fff"/>
+      <g class="rim">
+        <text letter-spacing="2.5"><textPath href="#rim-top" startOffset="50%">NANO</textPath></text>
+        <text letter-spacing="4"><textPath href="#rim-bottom" startOffset="50%">POKER</textPath></text>
+      </g>
+      <circle cx="12" cy="50" r="2.4"/>
+      <circle cx="88" cy="50" r="2.4"/>
+      <circle cx="50" cy="50" r="28.5"/>
+      <g class="initial" transform="translate(60.5 51) rotate(10)">
+        <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
+        <text x="1.2" y="8">P</text>
+      </g>
+      <g class="initial" transform="translate(39.5 50) rotate(-9)">
+        <rect x="-12.75" y="-17.5" width="25.5" height="35" rx="3.5"/>
+        <rect x="-12" y="-16.75" width="24" height="33.5" rx="2.8" fill="#fff"/>
+        <text y="8">N</text>
+      </g>
+    </svg>
+  </h1>
 
-  <header>
-    <button type="button" id="sound" class="pill" aria-label="Sound" aria-pressed="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>
-        <path class="when-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>
-        <path class="when-off" d="M16 9.500l5 5M21 9.500l-5 5"/>
-      </svg>
-    </button>
-    <div id="levels" class="pill" role="group" aria-label="Bot level">
-      <button type="button" data-level="easy" aria-pressed="false">Easy</button>
-      <button type="button" data-level="medium" aria-pressed="false">Medium</button>
-      <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+  <button id="menu-button" popovertarget="menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg>
+  </button>
+  <div id="menu" popover role="group" aria-label="Menu">
+    <p id="difficulty">Difficulty</p>
+    <div id="levels" role="group" aria-labelledby="difficulty">
+      <button data-level="easy" aria-pressed="true">Easy</button>
+      <button data-level="medium" aria-pressed="false">Medium</button>
+      <button data-level="hard" aria-pressed="false">Hard</button>
     </div>
-    <button type="button" id="again" class="pill">Play again</button>
-  </header>
+    <div class="tiles">
+      <button id="rules-button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5c2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/></svg>
+        Rules
+      </button>
+      <button id="sound" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+          <path class="when-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+          <path class="when-off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+        Sound
+      </button>
+      <button data-again>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></svg>
+        Play again
+      </button>
+    </div>
+  </div>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div>
+      <h2 id="rules-title">Rules</h2>
+      <button class="close" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <ul>
+        <li>
+          <span class="art fan"><img src="img/jack.svg" alt=""><img src="img/queen.svg" alt=""><img src="img/king.svg" alt=""></span>
+          Three cards, shuffled every round. King is highest.
+        </li>
+        <li>
+          <span class="art"><img class="back" src="img/back.svg" alt=""></span>
+          You get one, the bot gets one, and one stays hidden.
+        </li>
+        <li>
+          <span class="art"><img class="yellow" src="img/turn-chip.svg" alt=""></span>
+          The yellow chip shows who goes first.
+        </li>
+        <li>
+          <span class="art"><img class="white" src="img/chip.svg" alt=""></span>
+          One chip each to play. Check, or bet one more.
+        </li>
+        <li>
+          <span class="art"><b>Fold</b><b>Call</b></span>
+          Your choice when the bot bets.
+        </li>
+      </ul>
+      <p>Higher card takes the pot.</p>
+    </div>
+  </dialog>
 
   <main>
     <div id="table"></div>
     <div id="actions" role="group" aria-label="Your move">
-      <button type="button"></button>
-      <button type="button"></button>
+      <button class="move"></button>
+      <button class="move"></button>
+      <button class="again" data-again>Play again</button>
     </div>
     <p id="says" class="unseen" aria-live="polite"></p>
   </main>

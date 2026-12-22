@@ -1,25 +1,108 @@
-# nanoPoker
+# Nano Poker
 
-Kuhn poker against a bot: three cards, ten chips each, one page. It runs entirely in the browser.
+<p align="center">
+  <img
+    src="https://img.shields.io/badge/JavaScript-no%20dependencies-blue?style=flat-square&logo=javascript"
+    alt="JavaScript, no dependencies"
+  />
+  <a href="https://github.com/cumminsjames/nanoPoker/blob/main/LICENSE">
+    <img
+      src="https://img.shields.io/github/license/cumminsjames/nanoPoker?style=flat-square"
+      alt="Apache-2.0 License"
+    />
+  </a>
+</p>
 
-The site is plain HTML, CSS and JavaScript. There is no build step, and the files in `public/` are exactly what gets served.
+**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards, ten chips each, and about 500 lines of JavaScript.
 
-## Play it locally
+<p align="center">
+  <img src="public/img/jack.svg" alt="Jack" width="15%">
+  <img src="public/img/queen.svg" alt="Queen" width="15%">
+  <img src="public/img/king.svg" alt="King" width="15%">
+</p>
 
-```bash
-npm start
+## Contents
+
+- [The game](#the-game)
+- [The bots](#the-bots)
+- [How it works](#how-it-works)
+- [Run, test, deploy](#run-test-deploy)
+- [Layout](#layout)
+- [License](#license)
+
+## The game
+
+[Kuhn poker](https://en.wikipedia.org/wiki/Kuhn_poker) strips poker down to its irreducible core: hidden cards, betting, and bluffing. The deck is a Jack, a Queen, and a King. Each player antes one chip and gets one card, and the third stays hidden. The first player checks or bets one chip. Facing a bet, you fold or call. The higher card takes the pot.
+
+That leaves just five ways a hand can go:
+
+| First | Second | First | Pot goes to |
+|---|---|---|---|
+| Check | Check | | Higher card |
+| Check | Bet | Fold | Second player |
+| Check | Bet | Call | Higher card |
+| Bet | Fold | | First player |
+| Bet | Call | | Higher card |
+
+Players take turns going first, and the match ends when one has all 20 chips. If anyone antes their last chip, the hand goes straight to showdown.
+
+## The bots
+
+Each bot is a small table: the chance of betting or calling, given its card and the betting so far. It never sees your card.
+
+| Bot | Strategy | Loses to perfect play |
+|---|---|---|
+| Easy | Flips a coin | 11/24 of a chip per hand |
+| Medium | Honest: only bets or calls with a King | 1/4 of a chip per hand |
+| Hard | Game-theory optimal | Nothing |
+
+Hard plays a Nash equilibrium, so no strategy can beat it in the long run. It bluffs with a third of its Jacks, always bets its Kings, and calls with some of its Queens:
+
+| | Jack | Queen | King |
+|---|---|---|---|
+| Bet | 1/3 | 0 | 1 |
+| Call, going second | 0 | 1/3 | 1 |
+| Call, after checking | 0 | 2/3 | 1 |
+
+Going first is a disadvantage worth exactly 1/18 of a chip per hand. The tests check all of these numbers by playing every pure strategy against each bot.
+
+## How it works
+
+A match is a plain object, and everything else is worked out from it:
+
+```js
+{ hand: 1, start: { you: 10, bot: 10 }, cards: { you: 'Q', bot: 'J', deck: 'K' }, history: 'xb', paid: false }
 ```
 
-Then open http://127.0.0.1:8000. This uses Python's built-in web server.
+- `history` has one letter per action: `x` check, `b` bet, `c` call, `f` fold.
+- `game.js` holds the rules as pure functions, so they run the same in the browser and in the tests.
+- `main.js` plays the match and describes each scene. `table.js` draws it, and CSS animates the change.
+- `sound.js` synthesizes every sound, so there are no audio files.
 
-## Test it
+There is no framework, no build step, and no server. The page loads nothing from other sites.
 
-```bash
-npm test
+## Run, test, deploy
+
+```sh
+npm start   # http://127.0.0.1:8000, needs Python 3
+npm test    # needs Node.js 22 or later
 ```
 
-This needs Node.js 22 or later. The tests check every betting sequence, play hundreds of whole matches, and calculate exactly how much each bot can be beaten by.
+Every push to `main` deploys to Cloudflare, if the tests pass. To set that up, create an application from this repository under Workers & Pages, named `nanopoker`, with the build command `npm test` and the deploy command `npx wrangler deploy`.
 
-## Deploy it
+## Layout
 
-`wrangler.jsonc` tells Cloudflare to serve `public/` as static files. In the Cloudflare dashboard, go to Workers & Pages, create a Worker from this GitHub repository, and leave the build command empty. After that, every push to `main` deploys.
+```text
+public/         the site, served as is
+  js/           game, bots, table, sound
+  css/          styles
+  img/          cards and chips
+  fonts/        DM Sans and DM Serif Display
+  _headers      security headers
+tests/          rules, bots, and whole matches
+wrangler.jsonc  Cloudflare settings
+```
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE). The fonts are under the [SIL Open Font License](public/fonts).
