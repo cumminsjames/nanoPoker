@@ -3,7 +3,7 @@
 
 export const NAMES = { J: 'Jack', Q: 'Queen', K: 'King' };
 export const CARDS = Object.keys(NAMES);
-export const DECKS = { discrete: CARDS, continuous: Array.from({ length: 100 }, (_, i) => i + 1) };
+export const DECKS = { faces: CARDS, numbers: Array.from({ length: 100 }, (_, i) => i + 1) };
 const rank = (card) => (CARDS.includes(card) ? CARDS.indexOf(card) : card);
 
 const OPEN = ['check', 'bet'];

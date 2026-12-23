@@ -40,8 +40,8 @@ for (const [level, loss] of [['hard', 0], ['medium', 1 / 4], ['easy', 11 / 24]])
 test('going first against hard costs 1/18 of a chip', () => close(average(BOTS.hard, BOTS.hard, 1), -1 / 18));
 
 // Your best average result with 100 cards. odds holds the chance of each bot card so far.
-function bestContinuous(level, hand) {
-  const deck = DECKS.continuous;
+function bestWithNumbers(level, hand) {
+  const deck = DECKS.numbers;
   const value = (match, odds) => {
     if (isDone(match)) {
       return deck.reduce((sum, bot, i) => sum + (odds[i] && odds[i] * (chips(payOut({ ...match, cards: { ...match.cards, bot } })).you - 10)), 0);
@@ -57,12 +57,12 @@ function bestContinuous(level, hand) {
 
 for (const [level, loss] of [['hard', 0], ['medium', 0.268], ['easy', 0.4072]]) {
   test(`with 100 cards, ${level} loses ${loss} chips per hand to perfect play`, () => {
-    const actual = (bestContinuous(level, 1) + bestContinuous(level, 2)) / 2;
+    const actual = (bestWithNumbers(level, 1) + bestWithNumbers(level, 2)) / 2;
     assert.ok(Math.abs(actual - loss) < (loss ? 0.0001 : 1e-9), `${actual}`);
   });
 }
 
-test('with 100 cards, going first against hard costs 1121/19800 of a chip', () => close(bestContinuous('hard', 1), -1121 / 19800));
+test('with 100 cards, going first against hard costs 1121/19800 of a chip', () => close(bestWithNumbers('hard', 1), -1121 / 19800));
 
 test('bots follow their tables', () => {
   const random = seeded(3);

@@ -120,7 +120,7 @@ test('deals are even', () => {
   const random = seeded(5);
   const seen = {};
   for (let i = 0; i < 60000; i++) {
-    const order = Object.values(deal('discrete', random)).join('');
+    const order = Object.values(deal('faces', random)).join('');
     seen[order] = (seen[order] ?? 0) + 1;
   }
   assert.equal(Object.keys(seen).length, 6);
@@ -128,9 +128,9 @@ test('deals are even', () => {
 
   const counts = { you: {}, bot: {}, deck: {} };
   for (let i = 0; i < 100000; i++) {
-    const cards = deal('continuous', random);
+    const cards = deal('numbers', random);
     assert.equal(new Set(Object.values(cards)).size, 3);
     for (const who in cards) counts[who][cards[who]] = (counts[who][cards[who]] ?? 0) + 1;
   }
-  for (const who in counts) for (const card of DECKS.continuous) assert.ok(Math.abs(counts[who][card] - 1000) < 160);
+  for (const who in counts) for (const card of DECKS.numbers) assert.ok(Math.abs(counts[who][card] - 1000) < 160);
 });

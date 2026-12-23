@@ -52,8 +52,8 @@
   <div id="menu" popover role="group" aria-label="Menu">
     <p id="mode">Mode</p>
     <div class="toggle" role="group" aria-labelledby="mode">
-      <button data-mode="discrete" aria-pressed="true">Discrete</button>
-      <button data-mode="continuous" aria-pressed="false">Continuous</button>
+      <button data-mode="faces" aria-pressed="true">Faces</button>
+      <button data-mode="numbers" aria-pressed="false">Numbers</button>
     </div>
     <p id="difficulty">Difficulty</p>
     <div class="toggle" role="group" aria-labelledby="difficulty">
@@ -88,18 +88,18 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <ul>
-        <li class="if-discrete">
+        <li class="if-faces">
           <span class="art fan"><img src="img/jack.svg" alt=""><img src="img/queen.svg" alt=""><img src="img/king.svg" alt=""></span>
           Three cards, shuffled every round. King is highest.
         </li>
-        <li class="if-continuous">
+        <li class="if-numbers">
           <span class="art fan"><i>1</i><i>50</i><i>100</i></span>
           Cards from 1 to 100, shuffled every round. 100 is highest.
         </li>
         <li>
           <span class="art"><img class="back" src="img/back.svg" alt=""></span>
-          <span class="if-discrete">You get one, the bot gets one, and one stays hidden.</span>
-          <span class="if-continuous">You get one, the bot gets one, and the rest stay hidden.</span>
+          <span class="if-faces">You get one, the bot gets one, and one stays hidden.</span>
+          <span class="if-numbers">You get one, the bot gets one, and the rest stay hidden.</span>
         </li>
         <li>
           <span class="art"><img class="yellow" src="img/turn-chip.svg" alt=""></span>

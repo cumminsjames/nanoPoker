@@ -12,12 +12,12 @@ const $$ = (selector) => document.querySelectorAll(selector);
 let saved = {};
 try { saved = JSON.parse(localStorage.nanopoker) ?? {}; } catch { /* Nothing saved. */ }
 let level = Object.hasOwn(BOTS, saved.level) ? saved.level : 'easy';
-let mode = Object.hasOwn(DECKS, saved.mode) ? saved.mode : 'discrete';
 let muted = saved.muted === true;
 let match = isValid(saved.match) ? saved.match : null;
+let mode = DECKS.numbers.includes(match?.cards.you) ? 'numbers' : 'faces';
 
 function save() {
-  try { localStorage.nanopoker = JSON.stringify({ level, mode, muted, match }); } catch { /* Storage blocked. */ }
+  try { localStorage.nanopoker = JSON.stringify({ level, muted, match }); } catch { /* Storage blocked. */ }
 }
 
 const EVEN = { you: 10, bot: 10, pot: 0, youBet: 0, botBet: 0 };
@@ -170,7 +170,7 @@ rules.onclick = ({ target }) => { if (target === rules || target.closest('.close
 rules.onclose = () => $('#menu-button').focus();
 
 const showSettings = () => {
-  document.body.classList.toggle('continuous', mode === 'continuous');
+  document.body.classList.toggle('numbers', mode === 'numbers');
   $$('[data-mode]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.mode === mode));
   $$('[data-level]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.level === level));
   $('#sound').setAttribute('aria-pressed', !muted);

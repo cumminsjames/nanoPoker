@@ -50,7 +50,7 @@ That leaves just five ways a hand can go:
 
 Players take turns going first, and the match ends when one has all 20 chips. If anyone antes their last chip, the hand goes straight to showdown.
 
-**Continuous mode** keeps the betting but deals from 100 cards, numbered 1 to 100. It stands in for the version of the game where each player gets a random number between 0 and 1.
+That is **Faces** mode. **Numbers** mode keeps the betting but deals from 100 cards, numbered 1 to 100. It stands in for continuous Kuhn poker, where each player gets a random number between 0 and 1.
 
 ## The bots
 
@@ -72,7 +72,7 @@ Hard plays a Nash equilibrium, so no strategy can beat it in the long run. It bl
 
 Going first is a disadvantage worth exactly 1/18 of a chip per hand.
 
-In continuous mode, Easy still flips a coin, and Medium bets or calls with 60 and up. Hard is again a Nash equilibrium. It bets its best cards, bluffs with its worst, and checks the rest:
+In Numbers mode, Easy still flips a coin, and Medium bets or calls with 60 and up. Hard is again a Nash equilibrium. It bets its best cards, bluffs with its worst, and checks the rest:
 
 | | Bluffs with | Bets or calls with | Sometimes |
 |---|---|---|---|
