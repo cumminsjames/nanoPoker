@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BOTS, choose } from '../public/js/bot.js';
 import {
-  act, actions, chips, deal, isDone, isOver, isValid, moveChips, newMatch, nextHand, payOut, result, starter, turn,
+  DECKS, act, actions, chips, deal, isDone, isOver, isValid, moveChips, newMatch, nextHand, payOut, result, starter, turn,
 } from '../public/js/game.js';
 import { seeded } from './random.js';
 
@@ -45,6 +45,12 @@ test('folding gives up the pot, whatever the cards', () => {
   assert.deepEqual(result(play(newMatch(cards('K', 'J', 'Q')), 'check', 'bet', 'fold')), { winner: 'bot', folded: 'you' });
 });
 
+test('the higher number wins', () => {
+  for (const [you, bot, winner] of [[100, 99, 'you'], [9, 10, 'bot'], [2, 1, 'you'], [20, 100, 'bot']]) {
+    assert.equal(result(play(newMatch(cards(you, bot, 50)), 'check', 'check')).winner, winner);
+  }
+});
+
 test('anteing the last chip goes straight to showdown', () => {
   for (const [you, bot] of [[1, 19], [19, 1]]) {
     const match = { ...newMatch(cards('K', 'J', 'Q')), start: { you, bot } };
@@ -59,12 +65,13 @@ test('whole matches keep 20 chips, alternate the start, and end with one side br
   const random = seeded(7);
   for (let i = 0; i < 300; i++) {
     const level = Object.keys(BOTS)[i % 3];
+    const mode = Object.keys(DECKS)[i % 2];
     const check = (match) => {
       const counts = Object.values(chips(match));
       assert.ok(isValid(match) && counts.every((n) => n >= 0));
       assert.equal(counts.reduce((a, b) => a + b), 20);
     };
-    let match = newMatch(deal(random));
+    let match = newMatch(deal(mode, random));
     for (;;) {
       check(match);
       while (!isDone(match)) {
@@ -74,7 +81,7 @@ test('whole matches keep 20 chips, alternate the start, and end with one side br
       match = payOut(match);
       check(match);
       if (isOver(match)) break;
-      const next = nextHand(match, deal(random));
+      const next = nextHand(match, deal(mode, random));
       assert.notEqual(starter(next), starter(match));
       match = next;
     }
@@ -85,6 +92,7 @@ test('broken saves are rejected', () => {
   assert.ok(isValid(JSON.parse(JSON.stringify(start))));
   const edits = [
     { hand: 0 }, { start: { you: 15, bot: 10 } }, { start: { you: 20, bot: 0 } }, { cards: cards('Q', 'Q', 'K') },
+    { cards: cards(7, 7, 8) }, { cards: cards(0, 1, 2) }, { cards: cards(1, 2, 101) }, { cards: cards('J', 2, 3) },
     { history: 'bb' }, { history: 'toString' }, { history: ['x'] }, { paid: true }, { start: { you: 1, bot: 19 }, history: 'x' },
   ];
   for (const bad of [undefined, null, {}, 'x', ...edits.map((edit) => ({ ...start, ...edit }))]) assert.equal(isValid(bad), false);
@@ -112,9 +120,17 @@ test('deals are even', () => {
   const random = seeded(5);
   const seen = {};
   for (let i = 0; i < 60000; i++) {
-    const order = Object.values(deal(random)).join('');
+    const order = Object.values(deal('discrete', random)).join('');
     seen[order] = (seen[order] ?? 0) + 1;
   }
   assert.equal(Object.keys(seen).length, 6);
   for (const n of Object.values(seen)) assert.ok(Math.abs(n - 10000) < 400);
+
+  const counts = { you: {}, bot: {}, deck: {} };
+  for (let i = 0; i < 100000; i++) {
+    const cards = deal('continuous', random);
+    assert.equal(new Set(Object.values(cards)).size, 3);
+    for (const who in cards) counts[who][cards[who]] = (counts[who][cards[who]] ?? 0) + 1;
+  }
+  for (const who in counts) for (const card of DECKS.continuous) assert.ok(Math.abs(counts[who][card] - 1000) < 160);
 });

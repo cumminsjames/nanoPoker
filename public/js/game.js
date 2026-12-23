@@ -3,6 +3,8 @@
 
 export const NAMES = { J: 'Jack', Q: 'Queen', K: 'King' };
 export const CARDS = Object.keys(NAMES);
+export const DECKS = { discrete: CARDS, continuous: Array.from({ length: 100 }, (_, i) => i + 1) };
+const rank = (card) => (CARDS.includes(card) ? CARDS.indexOf(card) : card);
 
 const OPEN = ['check', 'bet'];
 const FACING_BET = ['fold', 'call'];
@@ -37,7 +39,7 @@ export function act(match, action) {
 export function result(match) {
   const { cards, history } = match;
   const folded = history.endsWith('f') ? player(match, history.length - 1) : null;
-  const best = CARDS.indexOf(cards.you) > CARDS.indexOf(cards.bot) ? 'you' : 'bot';
+  const best = rank(cards.you) > rank(cards.bot) ? 'you' : 'bot';
   return { winner: folded ? other(folded) : best, folded };
 }
 
@@ -61,9 +63,11 @@ export function isOver(match) {
 export function isValid(match) {
   try {
     const { hand, start: { you, bot }, cards, history, paid } = match;
+    const dealt = [cards.you, cards.bot, cards.deck];
     return Number.isInteger(hand) && hand > 0
       && Number.isInteger(you) && you > 0 && bot > 0 && you + bot === 20
-      && [cards.you, cards.bot, cards.deck].sort().join() === 'J,K,Q'
+      && new Set(dealt).size === 3
+      && Object.values(DECKS).some((deck) => dealt.every((card) => deck.includes(card)))
       && typeof paid === 'boolean'
       && (allIn(match) ? history === '' : ENDINGS.includes(history) || (!paid && Object.keys(MOVES).includes(history)));
   } catch {
@@ -73,14 +77,10 @@ export function isValid(match) {
 
 export const secureRandom = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 
-export function deal(random = secureRandom) {
-  const cards = [...CARDS];
-  for (let i = 2; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  const [you, bot, deck] = cards;
-  return { you, bot, deck };
+export function deal(mode, random = secureRandom) {
+  const deck = [...DECKS[mode]];
+  const draw = () => deck.splice(Math.floor(random() * deck.length), 1)[0];
+  return { you: draw(), bot: draw(), deck: draw() };
 }
 
 // Moves as few chips as possible, from the tops of the stacks.

@@ -50,8 +50,13 @@
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg>
   </button>
   <div id="menu" popover role="group" aria-label="Menu">
+    <p id="mode">Mode</p>
+    <div class="toggle" role="group" aria-labelledby="mode">
+      <button data-mode="discrete" aria-pressed="true">Discrete</button>
+      <button data-mode="continuous" aria-pressed="false">Continuous</button>
+    </div>
     <p id="difficulty">Difficulty</p>
-    <div id="levels" role="group" aria-labelledby="difficulty">
+    <div class="toggle" role="group" aria-labelledby="difficulty">
       <button data-level="easy" aria-pressed="true">Easy</button>
       <button data-level="medium" aria-pressed="false">Medium</button>
       <button data-level="hard" aria-pressed="false">Hard</button>
@@ -83,13 +88,18 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <ul>
-        <li>
+        <li class="if-discrete">
           <span class="art fan"><img src="img/jack.svg" alt=""><img src="img/queen.svg" alt=""><img src="img/king.svg" alt=""></span>
           Three cards, shuffled every round. King is highest.
         </li>
+        <li class="if-continuous">
+          <span class="art fan"><i>1</i><i>50</i><i>100</i></span>
+          Cards from 1 to 100, shuffled every round. 100 is highest.
+        </li>
         <li>
           <span class="art"><img class="back" src="img/back.svg" alt=""></span>
-          You get one, the bot gets one, and one stays hidden.
+          <span class="if-discrete">You get one, the bot gets one, and one stays hidden.</span>
+          <span class="if-continuous">You get one, the bot gets one, and the rest stay hidden.</span>
         </li>
         <li>
           <span class="art"><img class="yellow" src="img/turn-chip.svg" alt=""></span>

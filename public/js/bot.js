@@ -1,4 +1,4 @@
-import { MOVES, secureRandom } from './game.js';
+import { CARDS, MOVES, secureRandom } from './game.js';
 
 const always = (row) => ({ '': row, x: row, b: row, xb: row });
 
@@ -15,8 +15,22 @@ export const BOTS = {
   },
 };
 
+// For cards 1 to 100: bet or call up to the first number (a bluff), and from the second.
+// A fraction is the chance for the card on the edge: 16.5 bluffs with half of its 17s.
+const RANGES = {
+  medium: always([0, 60]),
+  hard: { '': [10 + 11 / 12, 68.25], x: [16.5, 51.5], b: [0, 35], xb: [0, 34.75] },
+};
+
+export function chance(level, card, history) {
+  if (level === 'easy') return 1 / 2;
+  if (CARDS.includes(card)) return BOTS[level][history][card];
+  const [low, high] = RANGES[level][history];
+  return Math.min(1, Math.max(0, low - card + 1, card - high + 1));
+}
+
 // Sees only its own card and the betting.
 export function choose(level, card, history, random = secureRandom) {
   const [passive, aggressive] = MOVES[history];
-  return random() < BOTS[level][history][card] ? aggressive : passive;
+  return random() < chance(level, card, history) ? aggressive : passive;
 }

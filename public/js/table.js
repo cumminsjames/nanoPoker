@@ -48,7 +48,7 @@ const setVars = (el, vars) => { for (const name in vars) el.style.setProperty(`-
 
 const newCard = (who) => add(`card ${who}`, `<div class="tilt"><div class="flip">
   <div class="face">${image('back')}</div>
-  <div class="face front">${CARDS.map((card) => image(NAMES[card].toLowerCase())).join('')}<b></b><b></b><div class="sheen"></div></div>
+  <div class="face front">${CARDS.map((card) => image(NAMES[card].toLowerCase())).join('')}<b></b><b></b><div class="number"></div><div class="sheen"></div></div>
 </div></div>`);
 const cards = { you: newCard('you'), bot: newCard('bot'), deck: newCard('deck') };
 const turnChip = add('turn-chip', image('turn-chip'));
@@ -80,6 +80,8 @@ function draw() {
     const [x, y, size] = layout.cards[gone ? who : spot];
     el.querySelectorAll('.front img').forEach((img, i) => { img.hidden = CARDS[i] !== scene.cards[who]; });
     el.querySelectorAll('b').forEach((letter) => { letter.textContent = scene.cards[who]; });
+    el.querySelector('.number').textContent = scene.cards[who];
+    el.classList.toggle('numbered', !CARDS.includes(scene.cards[who]));
     el.classList.toggle('up', !!scene.up[who]);
     el.classList.toggle('leaving', gone);
     if (gone) move(el, x + 90, side * away, `rotate(${side * 38}deg) scale(${size})`);

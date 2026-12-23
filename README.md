@@ -17,7 +17,7 @@
   </a>
 </p>
 
-**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards, ten chips each, and about 550 lines of JavaScript.
+**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards or a hundred, ten chips each, and about 600 lines of JavaScript.
 
 <p align="center">
   <img src="public/img/jack.svg" alt="Jack" width="15%">
@@ -50,6 +50,8 @@ That leaves just five ways a hand can go:
 
 Players take turns going first, and the match ends when one has all 20 chips. If anyone antes their last chip, the hand goes straight to showdown.
 
+**Continuous mode** keeps the betting but deals from 100 cards, numbered 1 to 100. It stands in for the version of the game where each player gets a random number between 0 and 1.
+
 ## The bots
 
 Each bot is a small table: the chance of betting or calling, given its card and the betting so far. It never sees your card.
@@ -68,7 +70,18 @@ Hard plays a Nash equilibrium, so no strategy can beat it in the long run. It bl
 | Call, going second | 0 | 1/3 | 1 |
 | Call, after checking | 0 | 2/3 | 1 |
 
-Going first is a disadvantage worth exactly 1/18 of a chip per hand. The tests check all of these numbers by playing every pure strategy against each bot.
+Going first is a disadvantage worth exactly 1/18 of a chip per hand.
+
+In continuous mode, Easy still flips a coin, and Medium bets or calls with 60 and up. Hard is again a Nash equilibrium. It bets its best cards, bluffs with its worst, and checks the rest:
+
+| | Bluffs with | Bets or calls with | Sometimes |
+|---|---|---|---|
+| Bet, going first | 1 to 10 | 69 to 100 | 11 (11/12), 68 (3/4) |
+| Bet, after a check | 1 to 16 | 52 to 100 | 17 (1/2), 51 (1/2) |
+| Call, going second | | 35 to 100 | |
+| Call, after checking | | 35 to 100 | 34 (1/4) |
+
+Perfect play wins nothing from Hard, 0.27 chips per hand from Medium, and 0.41 from Easy. Going first costs 1121/19800 of a chip. The tests check all of these numbers by working out the best possible play against each bot.
 
 ## How it works
 

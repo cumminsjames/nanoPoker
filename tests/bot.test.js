@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BOTS, choose } from '../public/js/bot.js';
-import { CARDS, MOVES, act, actions, chips, isDone, newMatch, payOut, turn } from '../public/js/game.js';
+import { BOTS, chance, choose } from '../public/js/bot.js';
+import { CARDS, DECKS, MOVES, act, actions, chips, isDone, newMatch, payOut, turn } from '../public/js/game.js';
 import { seeded } from './random.js';
 
 const DEALS = CARDS.flatMap((you) => CARDS.filter((card) => card !== you).map((bot) => ({ you, bot })));
@@ -38,6 +38,31 @@ for (const [level, loss] of [['hard', 0], ['medium', 1 / 4], ['easy', 11 / 24]])
 }
 
 test('going first against hard costs 1/18 of a chip', () => close(average(BOTS.hard, BOTS.hard, 1), -1 / 18));
+
+// Your best average result with 100 cards. odds holds the chance of each bot card so far.
+function bestContinuous(level, hand) {
+  const deck = DECKS.continuous;
+  const value = (match, odds) => {
+    if (isDone(match)) {
+      return deck.reduce((sum, bot, i) => sum + (odds[i] && odds[i] * (chips(payOut({ ...match, cards: { ...match.cards, bot } })).you - 10)), 0);
+    }
+    const [passive, aggressive] = actions(match).map((action) => act(match, action));
+    if (turn(match) === 'you') return Math.max(value(passive, odds), value(aggressive, odds));
+    const chances = deck.map((bot) => chance(level, bot, match.history));
+    return value(passive, odds.map((p, i) => p * (1 - chances[i]))) + value(aggressive, odds.map((p, i) => p * chances[i]));
+  };
+  const each = (you) => value({ ...newMatch({ you }), hand }, deck.map((bot) => (bot === you ? 0 : 1 / 99)));
+  return deck.reduce((sum, you) => sum + each(you), 0) / 100;
+}
+
+for (const [level, loss] of [['hard', 0], ['medium', 0.268], ['easy', 0.4072]]) {
+  test(`with 100 cards, ${level} loses ${loss} chips per hand to perfect play`, () => {
+    const actual = (bestContinuous(level, 1) + bestContinuous(level, 2)) / 2;
+    assert.ok(Math.abs(actual - loss) < (loss ? 0.0001 : 1e-9), `${actual}`);
+  });
+}
+
+test('with 100 cards, going first against hard costs 1121/19800 of a chip', () => close(bestContinuous('hard', 1), -1121 / 19800));
 
 test('bots follow their tables', () => {
   const random = seeded(3);

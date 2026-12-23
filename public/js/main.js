@@ -1,6 +1,6 @@
 import { BOTS, choose } from './bot.js';
 import {
-  CARDS, NAMES, act, actions, chips, deal, isDone, isOver, isValid, moveChips, newMatch, nextHand, payOut, result, starter, turn,
+  CARDS, DECKS, NAMES, act, actions, chips, deal, isDone, isOver, isValid, moveChips, newMatch, nextHand, payOut, result, starter, turn,
 } from './game.js';
 import { flip } from './logo.js';
 import { play } from './sound.js';
@@ -12,11 +12,12 @@ const $$ = (selector) => document.querySelectorAll(selector);
 let saved = {};
 try { saved = JSON.parse(localStorage.nanopoker) ?? {}; } catch { /* Nothing saved. */ }
 let level = Object.hasOwn(BOTS, saved.level) ? saved.level : 'easy';
+let mode = Object.hasOwn(DECKS, saved.mode) ? saved.mode : 'discrete';
 let muted = saved.muted === true;
 let match = isValid(saved.match) ? saved.match : null;
 
 function save() {
-  try { localStorage.nanopoker = JSON.stringify({ level, muted, match }); } catch { /* Storage blocked. */ }
+  try { localStorage.nanopoker = JSON.stringify({ level, mode, muted, match }); } catch { /* Storage blocked. */ }
 }
 
 const EVEN = { you: 10, bot: 10, pot: 0, youBet: 0, botBet: 0 };
@@ -52,7 +53,7 @@ async function playOn() {
     if (isDone(match)) {
       await finishHand();
       if (isOver(match)) return show({ over: true });
-      await dealHand(nextHand(match, deal()));
+      await dealHand(nextHand(match, deal(mode)));
     } else if (turn(match) === 'you') {
       return show({ actions: actions(match) });
     } else {
@@ -91,7 +92,7 @@ async function finishHand() {
   if (!folded) {
     sound('flip');
     show({ up: { you: true, bot: true } });
-    say(`The bot shows the ${NAMES[match.cards.bot]}.`);
+    say(`The bot shows the ${NAMES[match.cards.bot] ?? match.cards.bot}.`);
     await pause(1150);
   }
   match = payOut(match);
@@ -118,14 +119,14 @@ async function dealHand(next) {
   await pause(500);
   sound('flip');
   show({ up: { you: true, bot: false } });
-  say(`You have the ${NAMES[match.cards.you]}. ${starter(match) === 'you' ? 'You start.' : 'The bot starts.'}`);
+  say(`You have the ${NAMES[match.cards.you] ?? match.cards.you}. ${starter(match) === 'you' ? 'You start.' : 'The bot starts.'}`);
   await pause(650);
 }
 
 async function startMatch() {
   run++;
   show({ chips: moveChips(scene.chips, EVEN) });
-  await dealHand(newMatch(deal()));
+  await dealHand(newMatch(deal(mode)));
   playOn();
 }
 
@@ -169,6 +170,8 @@ rules.onclick = ({ target }) => { if (target === rules || target.closest('.close
 rules.onclose = () => $('#menu-button').focus();
 
 const showSettings = () => {
+  document.body.classList.toggle('continuous', mode === 'continuous');
+  $$('[data-mode]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.mode === mode));
   $$('[data-level]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.level === level));
   $('#sound').setAttribute('aria-pressed', !muted);
 };
@@ -177,6 +180,14 @@ $$('[data-level]').forEach((button) => {
     level = button.dataset.level;
     showSettings();
     save();
+  };
+});
+$$('[data-mode]').forEach((button) => {
+  button.onclick = () => {
+    if (button.dataset.mode === mode) return;
+    mode = button.dataset.mode;
+    showSettings();
+    startMatch();
   };
 });
 $('#sound').onclick = () => {

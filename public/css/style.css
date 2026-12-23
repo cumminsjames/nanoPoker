@@ -101,9 +101,9 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
   padding: 8px;
 }
 #menu p { padding: 10px 12px 8px; color: #4a5fa8; font-size: 14px; }
-#levels { display: flex; margin: 0 4px 6px; padding: 3px; border-radius: 12px; background: var(--pale); }
-#levels button { flex: 1; height: 42px; border-radius: 9px; font-size: 15px; transition: .2s; transition-property: background, color; }
-#levels [aria-pressed='true'] { background: var(--cobalt); color: #fff; }
+.toggle { display: flex; margin: 0 4px 6px; padding: 3px; border-radius: 12px; background: var(--pale); }
+.toggle button { flex: 1; height: 42px; border-radius: 9px; font-size: 15px; transition: .2s; transition-property: background, color; }
+.toggle [aria-pressed='true'] { background: var(--cobalt); color: #fff; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 2px; }
 .tiles button { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; border-radius: 12px; font-size: 13px; }
 .icon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -125,6 +125,19 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
 .fan img { margin: 0 -4px; }
 .fan :first-child { rotate: -8deg; }
 .fan :last-child { rotate: 8deg; }
+.fan i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 45px;
+  margin: 0 -2px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(23 50 140 / .45);
+  color: var(--ink);
+  font: 400 15px/1 var(--serif);
+}
+.continuous .if-discrete, body:not(.continuous) .if-continuous { display: none !important; }
 .yellow { width: 58px; }
 .white { width: 50px; filter: drop-shadow(0 1px 2px rgb(23 50 140 / .6)); }
 
@@ -211,6 +224,28 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
   text-align: center;
 }
 .front b + b { inset: auto 0 calc(var(--w) * .039) auto; rotate: 180deg; }
+.numbered b, .number { display: none; }
+.numbered .number {
+  inset: calc(var(--w) * .066) calc(var(--w) * .158);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font: 400 calc(var(--w) * .42)/1 var(--serif);
+  letter-spacing: -.02em;
+}
+.number::before, .number::after {
+  content: '';
+  position: absolute;
+  top: 9%;
+  width: 9%;
+  aspect-ratio: .72;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.number::after { top: auto; bottom: 9%; }
+/* The other 97 cards, as edges below the deck */
+.continuous .deck .face { box-shadow: 0 3px #b4c3f0, 0 6px #fff, 0 9px #b4c3f0, 0 12px #fff, 0 15px #b4c3f0, 0 18px #fff, 0 21px #b4c3f0, 0 24px #fff, 0 27px #b4c3f0, 0 30px #fff, 0 33px #b4c3f0, 0 36px #fff, 0 50px 40px rgb(0 0 0 / .4); }
 .sheen {
   opacity: 0;
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .3), rgb(109 138 224 / .12) 45%, transparent 70%);
