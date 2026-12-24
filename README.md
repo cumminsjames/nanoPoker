@@ -3,6 +3,18 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/cumminsjames/nanoPoker/actions/workflows/ci.yml">
+    <img
+      src="https://img.shields.io/github/actions/workflow/status/cumminsjames/nanoPoker/ci.yml?branch=main&style=flat-square&label=tests"
+      alt="Tests status"
+    />
+  </a>
+  <a href="https://github.com/cumminsjames/nanoPoker/releases/latest">
+    <img
+      src="https://img.shields.io/github/v/release/cumminsjames/nanoPoker?style=flat-square"
+      alt="Latest release"
+    />
+  </a>
   <img
     src="https://img.shields.io/badge/JavaScript-no%20dependencies-blue?style=flat-square&logo=javascript"
     alt="JavaScript, no dependencies"
