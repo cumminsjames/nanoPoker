@@ -1,5 +1,3 @@
-# Nano Poker
-
 <p align="center">
   <img src="assets/logo.svg" alt="Nano Poker logo" width="25%">
 </p>
@@ -17,7 +15,27 @@
   </a>
 </p>
 
-**Nano Poker** is the smallest interesting game of poker, played against a bot at [nanopoker.app](https://nanopoker.app). Three cards or a hundred, ten chips each, and about 600 lines of JavaScript.
+**Nano Poker** is Kuhn poker, a tiny game of betting and bluffing, played against a bot at [nanopoker.app](https://nanopoker.app).
+
+## Contents
+
+- [Introduction](#introduction)
+- [Game rules](#game-rules)
+- [The bots](#the-bots)
+- [Why Hard is optimal](#why-hard-is-optimal)
+- [How to beat the bots](#how-to-beat-the-bots)
+- [License](#license)
+
+## Introduction
+
+[Kuhn poker](https://en.wikipedia.org/wiki/Kuhn_poker) strips poker down to its irreducible core: hidden cards, betting, and bluffing. It is small enough to solve by hand, yet perfect play still has to bluff, and to call without being sure.
+
+## Game rules
+
+There are two game modes, Faces and Numbers. They share the same rules and differ only in the deck:
+
+- **Faces:** a Jack, a Queen, and a King.
+- **Numbers:** 100 cards, numbered 1 to 100. It stands in for continuous Kuhn poker, where each player gets a random number between 0 and 1.
 
 <p align="center">
   <img src="public/img/jack.svg" alt="Jack" width="15%">
@@ -25,102 +43,126 @@
   <img src="public/img/king.svg" alt="King" width="15%">
 </p>
 
-## Contents
+In both modes, each player antes one chip and gets one hidden card. The first player checks or bets one chip. After a check, the second player has the same choice. Whoever faces a bet folds or calls, and that ends the hand. That leaves five ways a hand can go:
 
-- [The game](#the-game)
-- [The bots](#the-bots)
-- [How it works](#how-it-works)
-- [Run, test, deploy](#run-test-deploy)
-- [Layout](#layout)
-- [License](#license)
+| First | Second | First | Pot goes to | Winner gains |
+|---|---|---|---|---|
+| Check | Check | | Higher card | 1 |
+| Check | Bet | Fold | Second player | 1 |
+| Check | Bet | Call | Higher card | 2 |
+| Bet | Fold | | First player | 1 |
+| Bet | Call | | Higher card | 2 |
 
-## The game
-
-[Kuhn poker](https://en.wikipedia.org/wiki/Kuhn_poker) strips poker down to its irreducible core: hidden cards, betting, and bluffing. The deck is a Jack, a Queen, and a King. Each player antes one chip and gets one card, and the third stays hidden. The first player checks or bets one chip. Facing a bet, you fold or call. The higher card takes the pot.
-
-That leaves just five ways a hand can go:
-
-| First | Second | First | Pot goes to |
-|---|---|---|---|
-| Check | Check | | Higher card |
-| Check | Bet | Fold | Second player |
-| Check | Bet | Call | Higher card |
-| Bet | Fold | | First player |
-| Bet | Call | | Higher card |
-
-Players take turns going first, and the match ends when one has all 20 chips. If anyone antes their last chip, the hand goes straight to showdown.
-
-That is **Faces** mode. **Numbers** mode keeps the betting but deals from 100 cards, numbered 1 to 100. It stands in for continuous Kuhn poker, where each player gets a random number between 0 and 1.
+Players start with 10 chips each and take turns going first. The match ends when one has all 20. If anyone antes their last chip, the hand goes straight to showdown.
 
 ## The bots
 
-Each bot is a small table: the chance of betting or calling, given its card and the betting so far. It never sees your card.
+A bot sees only its own card and the betting so far. From here on, the **opponent** is whoever plays against the bot.
 
-| Bot | Strategy | Loses to perfect play |
-|---|---|---|
-| Easy | Flips a coin | 11/24 of a chip per hand |
-| Medium | Honest: only bets or calls with a King | 1/4 of a chip per hand |
-| Hard | Game-theory optimal | Nothing |
+- **Easy** flips a coin for every decision, in both modes, whether it goes first or second.
+- **Medium** never bluffs. It bets or calls with a King in Faces, or with 60 and up in Numbers, and otherwise checks or folds. It also plays the same going first or second.
+- **Hard** is game-theory optimal, and plays differently going first and second.
 
-Hard plays a Nash equilibrium, so no strategy can beat it in the long run. It bluffs with a third of its Jacks, always bets its Kings, and calls with some of its Queens:
+In Faces, Hard plays each card like this. Where it mixes two actions, their probabilities add to 1:
 
-| | Jack | Queen | King |
+| Hard goes | Situation | Jack | Queen | King |
+|---|---|---|---|---|
+| First | Opening the hand | Bet 1/3, check 2/3 | Always check | Always bet |
+| First | Opponent bets after Hard checks | Always fold | Call 2/3, fold 1/3 | Never happens |
+| Second | Opponent checks | Bet 1/3, check 2/3 | Always check | Always bet |
+| Second | Opponent bets | Always fold | Call 1/3, fold 2/3 | Always call |
+
+In Numbers, Hard bets its best cards, bluffs with its worst, and checks the ones in between. Only the cards on the edge of a range mix two actions:
+
+| Hard goes | Situation | Bets or calls | Checks or folds | Mixes |
+|---|---|---|---|---|
+| First | Opening the hand | **Bets** 1 to 10 and 69 to 100 | **Checks** 12 to 67 | 11: bet 11/12, check 1/12<br>68: bet 3/4, check 1/4 |
+| First | Opponent bets after Hard checks | **Calls** 35 to 68 | **Folds** 11 to 33 | 34: call 1/4, fold 3/4 |
+| Second | Opponent checks | **Bets** 1 to 16 and 52 to 100 | **Checks** 18 to 50 | 17: bet 1/2, check 1/2<br>51: bet 1/2, check 1/2 |
+| Second | Opponent bets | **Calls** 35 to 100 | **Folds** 1 to 34 | |
+
+The second row covers only 11 to 68, because Hard always bets its other cards when it opens.
+
+## Why Hard is optimal
+
+Easy and Medium are not optimal, but Hard is. To prove it, we work out every reply to Hard and check that **Hard's own strategy is always among the best**. Hard against itself is then a Nash equilibrium. Since one player's gain is the other's loss, no strategy can beat Hard on average when players take turns going first.
+
+### Faces
+
+These are the opponent's average chips against Hard, with the best in bold.
+
+When the opponent goes first:
+
+| Opponent's card | Bet | Check, then fold | Check, then call |
 |---|---|---|---|
-| Bet | 1/3 | 0 | 1 |
-| Call, going second | 0 | 1/3 | 1 |
-| Call, after checking | 0 | 2/3 | 1 |
+| Jack | **−1** | **−1** | −3/2 |
+| Queen | −1/2 | **−1/3** | **−1/3** |
+| King | **7/6** | 2/3 | **7/6** |
 
-Going first is a disadvantage worth exactly 1/18 of a chip per hand.
+When the opponent goes second:
 
-In Numbers mode, Easy still flips a coin, and Medium bets or calls with 60 and up. Hard is again a Nash equilibrium. It bets its best cards, bluffs with its worst, and checks the rest:
+| Opponent's card | Fold to a bet | Call a bet | Check after a check | Bet after a check |
+|---|---|---|---|---|
+| Jack | **−1** | −2 | **−1** | **−1** |
+| Queen | **−1** | **−1** | **1** | **1** |
+| King | −1 | **2** | 1 | **7/5** |
 
-| | Bluffs with | Bets or calls with | Sometimes |
+Hard only ever makes bold plays, and mixes only between ties, so it is optimal. Going first is worth (−1 − 1/3 + 7/6) / 3 = **−1/18** of a chip per hand. ∎
+
+### Numbers
+
+Call the opponent's card *c*. We add up the opponent's chips over the 99 cards Hard could hold.
+
+**When the opponent goes first**, Hard calls with 66 cards, and after a check it bets 16½ bluffs and 49½ strong cards:
+
+| Opponent's card | Bet | Check, then fold | Check, then call |
 |---|---|---|---|
-| Bet, going first | 1 to 10 | 69 to 100 | 11 (11/12), 68 (3/4) |
-| Bet, after a check | 1 to 16 | 52 to 100 | 17 (1/2), 51 (1/2) |
-| Call, going second | | 35 to 100 | |
-| Call, after checking | | 35 to 100 | 34 (1/4) |
+| 1 to 17 | **−99** | **−99** | below −99 |
+| 18 to 50 | the larger of −99 and 4*c* − 236 | **2*c* − 134** | **2*c* − 134** |
+| 51 | −32 | −32 | **−31½** |
+| 52 to 100 | **4*c* − 236** | −31 | **4*c* − 236** |
 
-Perfect play wins nothing from Hard, 0.27 chips per hand from Medium, and 0.41 from Easy. Going first costs 1121/19800 of a chip. The tests check all of these numbers by working out the best possible play against each bot.
+**When the opponent goes second and faces a bet**, folding costs 1 and calling wins or loses 2, so a call needs to win 1 time in 4. Hard bets 10 11/12 bluffs and 32 3/4 strong cards, which is exactly 1 in 4. So 12 to 67 can fold or call, lower cards should fold, and higher cards should call.
 
-## How it works
+**When the opponent goes second and Hard checks**, checking is worth 2*c* − 79⅙ for the cards from 12 to 67. Compare betting:
 
-A match is a plain object, and everything else is worked out from it:
+- **Up to 33**, a bet is a bluff worth −45⅙. That ties with checking at *c* = 17, and is better below it.
+- **From 35**, a bet is worth 4*c* − 181⅙. That ties with checking at *c* = 51, and is better above it.
+- **The rest** follow their neighbors: 1 to 11 and 68 to 100 bet, and 34 checks.
 
-```js
-{ hand: 1, start: { you: 10, bot: 10 }, cards: { you: 'Q', bot: 'J', deck: 'K' }, history: 'xb', paid: false }
-```
+Again, Hard only makes best plays and mixes only between ties, so it is optimal. Adding up the best plays in the first table gives −560½ over 100 × 99 deals, so going first is worth **−1121/19800**, or about −0.057 of a chip per hand. ∎
 
-- `history` has one letter per action: `x` check, `b` bet, `c` call, `f` fold.
-- `game.js` holds the rules as pure functions, so they run the same in the browser and in the tests.
-- `main.js` plays the match and describes each scene. `table.js` draws it, and CSS animates the change.
-- `sound.js` synthesizes every sound, so there are no audio files.
+## How to beat the bots
 
-There is no framework, no build step, and no server. The page loads nothing from other sites.
+These are the plays that earn the opponent the most chips per hand. Where it says "either", both choices are equally good.
 
-## Run, test, deploy
+### Easy
 
-```sh
-npm start   # http://127.0.0.1:8000, needs Python 3
-npm test    # needs Node.js 22 or later
-```
+Easy folds half the time, whatever it holds, so bet at every chance. It also bets at random, so call with any card that wins at least 1 time in 4.
 
-Every push to `main` deploys to Cloudflare, if the tests pass. To set that up, create an application from this repository under Workers & Pages, named `nanopoker`, with the build command `npm test` and the deploy command `npx wrangler deploy`.
+| Mode | Opponent goes first | Opponent goes second | Opponent's chips per hand, first / second |
+|---|---|---|---|
+| Faces | Always bet | Bet after a check. Call with a Queen or King | 1/2 and 5/12 |
+| Numbers | Always bet | Bet after a check. Call with 26 and up | 1/2 and 0.314 |
 
-## Layout
+### Medium
 
-```text
-public/         the site, served as is
-  js/           game, bots, table, logo, sound
-  css/          styles
-  img/          cards and chips
-  fonts/        DM Sans and DM Serif Display
-  _headers      security headers
-tests/          rules, bots, and whole matches
-assets/         README logo
-wrangler.jsonc  Cloudflare settings
-```
+Medium's bets are always strong, so fold more. Its checks are always weak, and it folds to any bet after checking, so bluff.
+
+| Mode | Opponent goes first | Opponent goes second | Opponent's chips per hand, first / second |
+|---|---|---|---|
+| Faces | Bet a Jack or King. Check a Queen, and fold it to a bet | Bet after a check. Call only with a King | 1/6 and 1/3 |
+| Numbers | Bet 1 to 38 and 70 to 100. Check 39 to 69, and fold them to a bet | Bet after a check. Call with 70 and up | 0.168 and 0.368 |
+
+### Hard
+
+When players take turns going first, the best the opponent can do is break even, and only by avoiding mistakes.
+
+| Mode | Opponent goes first | Opponent goes second | Opponent's chips per hand, first / second |
+|---|---|---|---|
+| Faces | **Jack:** bet, or check and fold<br>**Queen:** check, then either<br>**King:** bet, or check and call | **Facing a bet:** fold a Jack, either with a Queen, call with a King<br>**After a check:** either with a Jack or Queen, bet a King | −1/18 and 1/18 |
+| Numbers | **1 to 17:** bet, or check and fold<br>**18 to 50:** check, then either<br>**51:** check and call<br>**52 to 100:** bet, or check and call | **Facing a bet:** fold 1 to 11, either with 12 to 67, call with 68 and up<br>**After a check:** bet 1 to 16 and 52 to 100, check 18 to 50, either with 17 or 51 | −0.057 and 0.057 |
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE). The fonts are under the [SIL Open Font License](public/fonts).
+Apache-2.0 — see [LICENSE](LICENSE).
