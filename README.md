@@ -55,7 +55,13 @@ There are two game modes, Faces and Numbers. They share the same rules and diffe
   <img src="public/img/king.svg" alt="King" width="15%">
 </p>
 
-In both modes, each player antes one chip and gets one hidden card. The first player checks or bets one chip. After a check, the second player has the same choice. Whoever faces a bet folds or calls, and that ends the hand. That leaves five ways a hand can go:
+In both modes, each player antes one chip and gets one hidden card. The first player checks or bets one chip. After a check, the second player has the same choice. Whoever faces a bet folds or calls, and that ends the hand. That leaves five ways a hand can go, shown here as a game tree. The chips show how much the winner gains:
+
+<p align="center">
+  <img src="assets/tree-rules.svg" alt="Game tree. The first player checks or bets, and the second player replies. After a check and a bet, the first player folds or calls." width="100%">
+</p>
+
+The same five endings as a table:
 
 | First | Second | First | Pot goes to | Winner gains |
 |---|---|---|---|---|
@@ -84,6 +90,14 @@ In Faces, Hard plays each card like this. Where it mixes two actions, their prob
 | Second | Opponent checks | Bet 1/3, check 2/3 | Always check | Always bet |
 | Second | Opponent bets | Always fold | Call 1/3, fold 2/3 | Always call |
 
+On the game tree, each box shows the cards that take that action, with their probabilities underneath. Hard follows the first player's boxes when it goes first, and the second player's when it goes second:
+
+<p align="center">
+  <img src="assets/tree-faces.svg" alt="Game tree for Faces, with Hard’s probability of taking each action with a Jack, Queen, or King, as in the table above." width="100%">
+</p>
+
+The last fold or call has no King, because Hard always bets a King when it opens.
+
 In Numbers, Hard bets its best cards, bluffs with its worst, and checks the ones in between. Only the cards on the edge of a range mix two actions:
 
 | Hard goes | Situation | Bets or calls | Checks or folds | Mixes |
@@ -94,6 +108,12 @@ In Numbers, Hard bets its best cards, bluffs with its worst, and checks the ones
 | Second | Opponent bets | **Calls** 35 to 100 | **Folds** 1 to 34 | |
 
 The second row covers only 11 to 68, because Hard always bets its other cards when it opens.
+
+On the game tree, each bar runs from card 1 on the left to card 100 on the right, and the filled part is the cards that take that action. The labels leave out the cards that mix:
+
+<p align="center">
+  <img src="assets/tree-numbers.svg" alt="Game tree for Numbers, with the range of cards that takes each action, as in the table above." width="100%">
+</p>
 
 ## Why Hard is optimal
 
