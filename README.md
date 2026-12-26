@@ -240,7 +240,7 @@ Adding up each deal, then substituting $x = y = \frac{1}{3}$, $a = \frac{c}{3}$,
 | Queen | King | $-1 - b$ | $-\frac{4}{3} - \frac{c}{3}$ | $-\frac{5}{3}$ |
 | King | Jack | $1 + (1 - c)x$ | $\frac{4}{3} - \frac{c}{3}$ | 1 |
 | King | Queen | $1 + cy$ | $1 + \frac{c}{3}$ | $\frac{4}{3}$ |
-| **Total** | | | $\mathbf{-\frac{1}{3}}$ | $\mathbf{-\frac{1}{3}}$ |
+| **Total** | | | **−1/3** | **−1/3** |
 
 The $c$ terms cancel, which confirms that every member of the family has the same value. Averaging over the six deals, the value of going first, in chips per hand, is
 
@@ -412,7 +412,7 @@ Each expected payoff is a straight line in $p$, so its average over a range is i
 | 0 to $\frac{1}{6}$ | $-1$ | $-1$ | $\frac{1}{6}$ | $-\frac{1}{6}$ |
 | $\frac{1}{6}$ to $\frac{1}{2}$ | $2p - \frac{4}{3}$ | $-\frac{2}{3}$ | $\frac{1}{3}$ | $-\frac{2}{9}$ |
 | $\frac{1}{2}$ to 1 | $4p - \frac{7}{3}$ | $\frac{2}{3}$ | $\frac{1}{2}$ | $\frac{1}{3}$ |
-| **Total** | | | **1** | $\mathbf{-\frac{1}{18}}$ |
+| **Total** | | | **1** | **−1/18** |
 
 Going first is worth $-\frac{1}{18}$ of a chip per hand, exactly the same as in Faces.
 
@@ -528,7 +528,7 @@ Adding up each range gives the first player's total over those 99 cards. It is a
 | 18 to 50 | $2n - 134$ | $-66$ | 33 | $-2178$ |
 | 51 | $-31\frac{1}{2}$ | $-31\frac{1}{2}$ | 1 | $-31\frac{1}{2}$ |
 | 52 to 100 | $4n - 236$ | 68 | 49 | 3332 |
-| **Total** | | | **100** | $\mathbf{-560\frac{1}{2}}$ |
+| **Total** | | | **100** | **−560 1/2** |
 
 There are $100 \times 99 = 9900$ equally likely deals, so the value of going first, in chips per hand, is
 
@@ -578,9 +578,9 @@ Medium bets or calls with its strong cards, and checks or folds with its weak on
 
 | Your card | Bet | Check, then fold | Check, then call |
 |---|---|---|---|
-| Jack | $\mathbf{-\frac{1}{2}}$ | $-1$ | $-\frac{3}{2}$ |
-| Queen | $-\frac{1}{2}$ | $\mathbf{0}$ | $-\frac{1}{2}$ |
-| King | $\mathbf{1}$ | $\mathbf{1}$ | $\mathbf{1}$ |
+| Jack | **−1/2** | $-1$ | $-\frac{3}{2}$ |
+| Queen | $-\frac{1}{2}$ | **0** | $-\frac{1}{2}$ |
+| King | **1** | **1** | **1** |
 
 So bet a Jack or King, and check and fold a Queen. The best plays average $\frac{1}{3}\left(-\frac{1}{2} + 0 + 1\right) = \frac{1}{6}$ of a chip per hand.
 
