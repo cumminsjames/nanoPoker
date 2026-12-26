@@ -46,7 +46,8 @@ const image = (name) => `<img src="img/${name}.svg" alt="" draggable="false">`;
 const move = (el, x, y, rest = '') => { el.style.transform = `translate(${x}px, ${y}px) ${rest}`; };
 const setVars = (el, vars) => { for (const name in vars) el.style.setProperty(`--${name}`, vars[name]); };
 
-const newCard = (who) => add(`card ${who}`, `<div class="tilt"><div class="flip">
+// Hidden from screen readers, which would read face-down cards too. main.js announces them instead.
+const newCard = (who) => add(`card ${who}`, `<div class="tilt" aria-hidden="true"><div class="flip">
   <div class="face">${image('back')}</div>
   <div class="face front">${CARDS.map((card) => image(NAMES[card].toLowerCase())).join('')}<b></b><b></b><div class="number"></div><div class="sheen"></div></div>
 </div></div>`);

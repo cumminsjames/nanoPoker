@@ -38,6 +38,12 @@ let scene = {
 };
 const show = (changes, animate) => draw(scene = { ...scene, ...changes }, animate);
 const chipsNow = () => moveChips(scene.chips, chips(match));
+const nameOf = (card) => NAMES[card] ?? card;
+const yourCard = () => `You have the ${nameOf(match.cards.you)}.`;
+const yourChips = () => {
+  const { length } = scene.chips.you;
+  return `You have ${length} ${length === 1 ? 'chip' : 'chips'}.`;
+};
 const sound = (name) => { if (!muted) play(name); };
 document.addEventListener('click', () => sound()); // Any click wakes the audio.
 
@@ -92,14 +98,14 @@ async function finishHand() {
   if (!folded) {
     sound('flip');
     show({ up: { you: true, bot: true } });
-    say(`The bot shows the ${NAMES[match.cards.bot] ?? match.cards.bot}.`);
+    say(`The bot shows the ${nameOf(match.cards.bot)}.`);
     await pause(1150);
   }
   match = payOut(match);
   save();
   sound('chips');
   show({ chips: chipsNow() });
-  say(`${winner === 'you' ? 'You take' : 'The bot takes'} the pot. You have ${scene.chips.you.length} chips.`);
+  say(`${winner === 'you' ? 'You take' : 'The bot takes'} the pot. ${yourChips()}`);
   await pause(1200);
 }
 
@@ -119,7 +125,7 @@ async function dealHand(next) {
   await pause(500);
   sound('flip');
   show({ up: { you: true, bot: false } });
-  say(`You have the ${NAMES[match.cards.you] ?? match.cards.you}. ${starter(match) === 'you' ? 'You start.' : 'The bot starts.'}`);
+  say(`${yourCard()} ${starter(match) === 'you' ? 'You start.' : 'The bot starts.'}`);
   await pause(650);
 }
 
@@ -139,6 +145,8 @@ function resume() {
     up: { you: folded !== 'you', bot: match.paid && !folded },
     starter: starter(match),
   }, false);
+  const facing = turn(match) === 'you' && match.history;
+  say(`${yourCard()} ${yourChips()}${facing ? ` The bot ${facing.endsWith('b') ? 'bets' : 'checks'}.` : ''}`);
   playOn();
 }
 
